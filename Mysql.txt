@@ -1,0 +1,149 @@
+DDL - Data Definition Language (CREATE, ALTER, DROP, TRUNCATE).
+
+1. CREATE - 
+create table employee(id int(5), name varchar(10),city varchar(50));
+
+create table doctor(
+  doctor_id number(5) primary_key,
+  fstName varchar(50),
+  lstName varchar(50),
+  specially varchar(100),
+  email varchar(100),
+  phone_num varchar(20),
+  address varchar(255)
+);
+
+---------------------------------------
+
+2. ALTER - 
+
+alter table employee ADD mob number(10);
+
+alter table employee ADD (DNO number(10), DEP varchar(10));
+
+alter table employee MODIFY mob number(50)
+
+alter table employee RENAME COLUMN DNO TO SNO;
+
+---------------------------------------
+
+3. DROP - 
+
+alter table employee DROP column SNO
+alter table employee DROP (mob, dep)
+
+DROP TABLE DOCTOR
+
+DROP TABLE DOCTOR PURGE
+
+---------------------------------------
+
+4. TRUNCATE - delete data once in very fast process not a table
+
+ TRUNCATE TABLE Customer;
+
+
+ 2. DML - Data Manipulation Language - INSERT, SELECT, UPDATE, DELETE
+
+1. insert into employee(id, name, city, mob) values (1, 'John', 'New York', 1234567890);
+
+2. select * from employee;
+  1. select  name, city from  employee
+  2. select * from employee where id in(1,2,3);
+  3. select * from city,name, id from employee;
+
+
+3. UPDATE - 
+    1. UPDATE employee set name='vishal' where id=21;
+
+4. DELETE - 
+    1. DELETE employee where id=1;    
+    2. DELETE from employee where id=1;
+    3. DELETE employee - delete data row wise one by one 
+
+--------------------------------------
+
+3. TCL - TRASACTION CONTROL LANGUAGE     
+
+   1. COMMIT - data insert karne ke bad data me change na ho isliye.
+
+   2. ROLLBACK - delete kiya data field ROLLBACK se wapis a jati h
+
+--------------------------------------
+
+4. QUERIES - 
+
+1. SELECT * FROM employee
+2. SELECT DISTINCT JOB FROM employee //only jobs are shown
+3. SELECT * FROM employee ORDER BY SAL ASC; // ascending order me salary
+4. SELECT * FROM employee WHERE JOB ='MANAGER' AND DEPT=20 // find data
+5. SELECT * FROM EMP WHERE JOB='MANAGER' OR DEPT=20 // manager or dept 20 se ho
+6. SELECT * FROM employee WHERE SAL BETWEEEN 3000 AND 5000;
+7.SELECT * FROM EMP WHERE NAME LIKE '%A'
+
+--------------------------------------
+
+5. QUERIES - CHARACTER FUNCTION 
+
+1. SELECT EMPLNO, ENAME, INITCAP(ENAME) FROM employee // 1st character is capital and remaining is small
+2. SELECT EMPLNO, ENAME, LTRIM(ENAME) FROM employee 
+3. SELECT EMPLNO, ENAME, RTRIM(ENAME) FROM employee 
+4. SELECT EMPLNO, ENAME, LTRIM(RTRIM(ENAME)) FROM employee 
+5. SELECT EMPLNO, ENAME, TRIM(ENAME) FROM employee
+6.1. SELECT EMPLNO, ENAME, UPPER(ENAME) FROM employee 
+7. SELECT EMPLNO, ENAME, LOWER(ENAME) FROM employee 
+8. SELECT EMPLNO, ENAME, CPMM, NVL(COM,100) AS COMM FROM employee 
+9. SELECT EMPLNO, ENAME,COMM, NVL2(COM,100) AS COMM FROM employee  
+10. SELECT INSTR('VISHAL',S,2,) FROM employee;
+11. SELECT SUBSTR('VISHAL',4,2,) FROM employee;
+12. SELECT NAME,CITY, DECODE('CITY','BNG',BANGLORE','DHL','DELHI') AS N_CITY FROM employee;
+
+-------------------------------------
+
+6. AGGREGATE FUNCTION 
+
+1. SELECT COUNT (ENAME) FROM employee;
+2. SELECT SUM (SAL) FROM employee;
+3. SELECT MAX (ENAME) FROM employee;
+4. SELECT MIN (ENAME) FROM employee;
+5. SELECT  (AVG(SAL)) FROM employee;
+6. SELECT COUNT AVG(ROUND(SAL)) FROM employee;
+
+-------------------------------------
+
+7. DATE FUNCTION 
+
+SELECT SYSDATE +5 FROM employee
+SELECT TO_CHAR(SYSDATE,'DD/MM/YYYY') FROM DUAL;
+SELECT ADD_MONTH(SYSDATE,1) FROM DUAL;
+SELECT MONTHS_BETWEEN('10-JUL-2020', '20-JULY-2024') FROM DUAL;
+
+--------------------------------------
+
+8. GROUP BY AND HAVING CLAUSES
+
+SELECT DEPTNO, SUM(SAL), MAX(SAL), MIN(SAL), AVG(SAL) FROM  GROUP BY DEPTNO
+HAVING SUM(SAL) > 10000;
+HAVING MAX(SAL) > 10000;
+HAVING MIN(SAL) > 10000;
+ ORDER BY DEPTNO;
+
+--------------------------------------
+
+9. SET OPERATORS
+
+SELECT A FROM X UNION SELECT B FROM Y // x, y me jo common hoga uskpo nikal dega remaining display kr dega
+SELECT A FROM X UNION ALL SELECT B FROM Y //// x, y me jo common hoga usko milakra pura data de dega
+SELECT A FROM X INTERSECT SELECT B FROM Y // jo common hoga wahi dega only 
+SELECT A FROM X MINUS SELECT B FROM Y // x se y ka data nikal do jo bacha wo data le aaao
+SELECT A FROM X UNION SELECT B FROM Y
+
+--------------------------------------
+
+10. JOINS -
+
+INNER JOIN OR EQUIT JOIN
+NON-EQUIT JOIN
+OUTER JOIN, LEFT,RIGHT,FULL
+SELF JOIN
+CROSS JOIN
